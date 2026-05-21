@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 
-const API_URL = "http://3.27.113.192:8000"
+const API_URL = "https://3.27.113.192.nip.io"
 
 const SUGGESTED = [
   "Can I work more than 48 hours a fortnight during semester break?",
