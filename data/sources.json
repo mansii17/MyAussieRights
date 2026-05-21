@@ -1,0 +1,79 @@
+[
+  {
+    "id": "student_visa_500",
+    "name": "Student Visa (Subclass 500)",
+    "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/student-visa-subclass-500",
+    "category": "visa_conditions",
+    "tags": ["student visa", "500", "work rights", "study requirements"]
+  },
+  {
+    "id": "work_rights_students",
+    "name": "Work rights for international students",
+    "url": "https://www.studyaustralia.gov.au/en/tools-and-resources/tips-and-advice-for-students/working-in-australia-your-rights-explained",
+    "category": "work_rights",
+    "tags": ["work hours", "48 hours", "fortnight", "employment", "rights"]
+  },
+  {
+    "id": "work_in_australia",
+    "name": "Work in Australia",
+    "url": "https://www.studyaustralia.gov.au/en/work-in-australia",
+    "category": "work_rights",
+    "tags": ["work", "jobs", "hours", "career", "graduate"]
+  },
+  {
+    "id": "graduate_visa_485",
+    "name": "Temporary Graduate Visa (Subclass 485)",
+    "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas/temporary-graduate-visa-subclass-485",
+    "category": "pr_pathway",
+    "tags": ["485", "graduate visa", "post study", "work stream"]
+  },
+  {
+    "id": "visa_changes_2024",
+    "name": "Student and Temporary Graduate visa changes 2024",
+    "url": "https://www.studyaustralia.gov.au/en/tools-and-resources/news/student-and-temporary-graduate-visa-changes-2024",
+    "category": "visa_conditions",
+    "tags": ["2024", "changes", "english", "financial", "genuine student"]
+  },
+  {
+    "id": "visa_guide",
+    "name": "Your guide to visas",
+    "url": "https://www.studyaustralia.gov.au/en/plan-your-move/your-guide-to-visas",
+    "category": "visa_conditions",
+    "tags": ["visa", "student", "graduate", "guide", "overview"]
+  },
+  {
+    "id": "medicare_international",
+    "name": "Medicare for international students",
+    "url": "https://www.servicesaustralia.gov.au/medicare-for-people-from-other-countries",
+    "category": "entitlements",
+    "tags": ["Medicare", "health", "reciprocal", "bulk billing", "eligible countries"]
+  },
+  {
+    "id": "fair_work_students",
+    "name": "Visa holders and work rights - Fair Work",
+    "url": "https://www.fairwork.gov.au/tools-and-resources/fact-sheets/minimum-workplace-entitlements/visa-holders-and-migrants",
+    "category": "work_rights",
+    "tags": ["minimum wage", "entitlements", "visa", "fair work", "underpaid"]
+  },
+  {
+    "id": "oshc_health_cover",
+    "name": "Overseas Student Health Cover (OSHC)",
+    "url": "https://www.studyaustralia.gov.au/en/life-in-australia/health-and-safety/overseas-student-health-cover",
+    "category": "entitlements",
+    "tags": ["OSHC", "health cover", "insurance", "student", "mandatory"]
+  },
+  {
+    "id": "life_in_australia",
+    "name": "Life in Australia for international students",
+    "url": "https://www.studyaustralia.gov.au/en/life-in-australia",
+    "category": "entitlements",
+    "tags": ["life", "housing", "healthcare", "banking", "transport"]
+  },
+  {
+    "id": "skillselect_eoi",
+    "name": "SkillSelect Expression of Interest",
+    "url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest",
+    "category": "pr_pathway",
+    "tags": ["EOI", "skillselect", "invitation", "points", "skilled"]
+  }
+]
