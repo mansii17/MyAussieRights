@@ -1,0 +1,11 @@
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/scraped/
+data/chunks/
+node_modules/
+.pnpm-store/
+check.py
+peek.py
