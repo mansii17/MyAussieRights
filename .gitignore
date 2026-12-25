@@ -1,4 +1,5 @@
-.env
+.env*
+!.env.example
 venv/
 .venv/
 __pycache__/
@@ -7,5 +8,9 @@ data/scraped/
 data/chunks/
 node_modules/
 .pnpm-store/
+.next/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
 check.py
 peek.py

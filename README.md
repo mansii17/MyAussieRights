@@ -1,53 +1,54 @@
-# MyAussieRights 🇦🇺
+# MyAussieRights
 
-AI-powered visa rights and PR pathway advisor for international students in Australia.
+Plain-English answers about Australian student visas, work rights, health cover and PR pathways, with links to the official sources. Includes a PR roadmap that estimates points under both the current points test and the new test starting 1 July 2027.
 
-## What it does
+General information only, not legal or migration advice.
 
-International students ask plain English questions and get accurate, cited answers about:
-- **Visa conditions** — what you can and can't do on your student visa
-- **Work rights** — hours, pay, employer obligations
-- **Medicare & OSHC** — health cover eligibility
-- **PR pathways** — points test, 485, 189, 190, 491 visas
-- **Personalised PR roadmap** — based on your degree, age, location, and experience
+## How it works
 
-## Tech Stack
+| Part | Technology |
+|---|---|
+| Website and API | Next.js on Vercel |
+| Database and search | Supabase (Postgres + pgvector) |
+| AI models | Vercel AI Gateway (Gemini 2.5 Flash, Cohere embeddings) |
 
-| Layer | Technology |
-|-------|-----------|
-| Embeddings | AWS Bedrock Titan v2 (1024-dim) |
-| Vector DB | pgvector on PostgreSQL (Neon) |
-| LLM | Groq + Llama 3.3 70B |
-| Pipeline | LangGraph (classify → retrieve → generate) |
-| Backend | FastAPI (Python) |
-| Frontend | React + Vite |
+1. The question is turned into an embedding and matched against the knowledge base in Supabase.
+2. The best matches go to the AI model, which answers only from them and cites each fact.
+3. Citations that don't match a real source are removed before the answer is shown.
 
-## Architecture
-User Query
-↓
-Classify query type (visa/work/PR/entitlements)
-↓
-Cosine similarity search in pgvector
-↓
-Retrieved chunks injected into LLM prompt
-↓
-Cited answer + follow-up questions
+PR points are calculated in `lib/points.ts`, not by the AI model.
 
-## Running locally
+## Set up
+
+You need Node.js 24 or later.
+
+1. **Supabase:** create a project, open SQL Editor, paste in `supabase/schema.sql` and press Run.
+2. **Keys:** copy `.env.example` to `.env.local` and fill in the three values.
+3. **Run:**
 
 ```bash
-# Backend
-pip install -r requirements.txt
-uvicorn backend.api.main:app --reload --port 8000
-
-# Frontend
-cd frontend
-pnpm install
-pnpm run dev
+npm install
+npm run seed   # loads data/knowledge.json into Supabase
+npm run dev    # http://localhost:3000
 ```
 
-## Data Sources
-- Study Australia (studyaustralia.gov.au)
-- Fair Work Australia (fairwork.gov.au)
-- Services Australia (servicesaustralia.gov.au)
-- Department of Home Affairs
+## Deploy
+
+Import the GitHub repository in Vercel, keep the default settings, and add the same three environment variables. Every push to `main` then deploys automatically.
+
+The AI Gateway free tier allows about 5 requests per minute per model across the whole site. Visitors over that see a "busy" message. Paid credit raises the limit and unlocks other models through `CHAT_MODEL`.
+
+## Keep the answers current
+
+Visa rules change often. Edit `data/knowledge.json`, update the entry's `checked` date, and run `npm run seed`. If the points table changes, edit `lib/points.ts` and its tests too.
+
+## Checks
+
+```bash
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+The original FastAPI and React version is in `backend/` and `frontend/` for reference. The website doesn't use it.
